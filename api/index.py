@@ -1,11 +1,12 @@
-from flask import Flask
+from flask import Flask, request
 
 app = Flask(__name__)
 
 @app.route('/')
 def home():
-    return 'Hello, World!'
+    return 'IkbolCalculater'
 
-@app.route('/about')
-def about():
-    return 'About'
+@app.route('/testpara', methods=['GET'])
+def testpara():
+    para = request.args.get("nickname", default="", type=str)
+    return f"Nickname : {para}"
